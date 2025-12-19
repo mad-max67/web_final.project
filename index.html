@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Countries Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Countries</h1>
+    <div class="controls">
+        <input id="search" type="text" placeholder="Search by country name..." />
+        <button id="themeBtn" type="button">Dark mode</button>
+        <select id="region">
+          <option value="ALL">All regions</option>
+          <option value="Africa">Africa</option>
+          <option value="Americas">Americas</option>
+          <option value="Asia">Asia</option>
+          <option value="Europe">Europe</option>
+          <option value="Oceania">Oceania</option>
+        </select>
+      
+        <select id="sort">
+            <option value="NAME_ASC">Name A -> Z</option>
+            <option value="NAME_DESC">Name Z -> A</option>
+            <option value="POP_DESC">Population big -> small</option>
+            <option value="POP_ASC">Population small -> big</option>
+            <option value="AREA_DESC">Area big -> small</option>
+            <option value="AREA_ASC">Area small -> big</option>            
+        </select>
+      </div>
+      <div id="stats" class="stats"></div>
+      <div id="details" class="details" style="display:none;"></div>
+      <div id="countries" class="grid"></div>
+    <script src="script.js"></script>
+</body>
+</html>
