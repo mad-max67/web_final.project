@@ -38,10 +38,9 @@ function renderCountries(list) {
       (c.region || "-") + " | " +
       formatNumber(c.population);
 
-    row.style.cursor = "pointer";
-    row.addEventListener("click", function () {
-      showCountryDetails(c.code);
-    });
+      row.addEventListener("click", function () {
+        window.location.href = "country.html?code=" + c.code;
+      });
 
     countriesEl.appendChild(row);
   }
@@ -98,38 +97,7 @@ function fillRegionOptions(countries) {
   }
 }
 
-async function showCountryDetails(code) {
-  try {
-    detailsEl.style.display = "block";
-    detailsEl.textContent = "Loading";
-    let res = await fetch("/countries/" + code);
-    if (!res.ok) {
-      detailsEl.textContent = "No details found";
-      return;
-    }
-    let c = await res.json();
-    detailsEl.innerHTML =
-      "<div><b>" + (c.flag || "") + " " + (c.name || "") + "</b> (" + (c.code || "") + ")</div>" +
-      "<div><b>Official name:</b> " + (c.officialName || "-") + "</div>" +
-      "<div><b>Region:</b> " + (c.region || "-") + "</div>" +
-      "<div><b>Subregion:</b> " + (c.subregion || "-") + "</div>" +
-      "<div><b>Capital:</b> " + (c.capital || "-") + "</div>" +
-      "<div><b>Population:</b> " + formatNumber(c.population) + "</div>" +
-      "<div><b>Area:</b> " + formatNumber(c.area) + " km²</div>" +
-      "<div><b>Languages:</b> " + (c.languages && c.languages.length ? c.languages.join(", ") : "-") + "</div>" +
-      "<div><b>Currencies:</b> " + (c.currencies && c.currencies.length ? c.currencies.join(", ") : "-") + "</div>" +
-      "<div><b>Timezones:</b> " + (c.timezones && c.timezones.length ? c.timezones.join(", ") : "-") + "</div>" +
-      "<button id='closeDetails'>Close</button>";
-    document.getElementById("closeDetails").addEventListener("click", function () {
-      detailsEl.style.display = "none";
-      detailsEl.innerHTML = "";
-    });
-  } catch (e) {
-    console.log("Error:", e);
-    detailsEl.style.display = "block";
-    detailsEl.textContent = "Error loading";
-  }
-}
+
 
 async function load() {
   try {
