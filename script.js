@@ -7,6 +7,8 @@ let countriesEl = document.getElementById("countries");
 let statsEl = document.getElementById("stats");
 let detailsEl = document.getElementById("details");
 let themeBtn = document.getElementById("themeBtn");
+let viewBtn = document.getElementById("viewBtn");
+let currentView = "list";
 
 function formatNumber(n) {
   if (!n) return "0";
@@ -165,5 +167,35 @@ function updateThemeButton() {
       localStorage.setItem("theme", "light");
     }
     updateThemeButton();
+  });  
+  function hasTranslationMatch(country, searchText) {
+    if (!country.translations) return false;
+  
+    for (let key in country.translations) {
+      let t = country.translations[key];
+      if (!t) continue;
+  
+      for (let k in t) {
+        let val = t[k];
+        if (val && String(val).toLowerCase().includes(searchText)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }  
+  countriesEl.classList.add("list");
+  viewBtn.addEventListener("click", function () {
+    if (currentView === "list") {
+      currentView = "cards";
+      countriesEl.classList.remove("list");
+      countriesEl.classList.add("cards");
+      viewBtn.textContent = "List view";
+    } else {
+      currentView = "list";
+      countriesEl.classList.remove("cards");
+      countriesEl.classList.add("list");
+      viewBtn.textContent = "Cards view";
+    }
   });  
 load();
