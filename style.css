@@ -56,4 +56,18 @@
     color: #eaeaea;
     border: 1px solid #333;
   }
+
+#countries.list .row {
+    display: block;
+  }
+  #countries.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  
+  #countries.cards .row {
+    border: 1px solid #ccc;
+    padding: 10px;
+  }
   
